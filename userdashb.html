@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PMS Offline Sync Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS + DaisyUI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/daisyui@4.4.0/dist/full.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <h1 class="text-2xl font-bold mb-4">PMS Offline Sync System</h1>
+  
+  <!-- Buttons to Add Offline Actions -->
+  <div class="flex gap-3 mb-6 flex-wrap">
+    <button onclick="addOfflineData('rent_payment', {amount: 1500, tenant: 'John Doe'})" class="btn btn-primary">Add Rent Payment</button>
+    <button onclick="addOfflineData('maintenance_request', {issue: 'Broken Tap', apartment: 'A-12'})" class="btn btn-warning">Add Maintenance Request</button>
+    <button onclick="addOfflineData('tenant_registration', {name: 'Jane Smith', unit: 'B-04'})" class="btn btn-success">Add Tenant Registration</button>
+  </div>
+
+  <!-- History Log -->
+  <div class="bg-white p-4 rounded-lg shadow w-full md:w-2/3">
+    <h2 class="text-lg font-bold mb-2">Offline Queue</h2>
+    <ul id="queueList" class="list-disc pl-5 text-gray-700"></ul>
+  </div>
+
+  <!-- Sync Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96 text-center">
+      <h2 class="text-lg font-bold mb-4">Syncing Data...</h2>
+      <progress id="syncProgress" class="progress progress-primary w-full" value="0" max="100"></progress>
+      <p id="syncPercent" class="mt-2 text-gray-600">0%</p>
+      <ul id="syncStatus" class="mt-4 text-left text-sm text-gray-700"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Simulated local offline queue
+    let offlineQueue = [];
+
+    // Add data to queue
+    function addOfflineData(type, details) {
+      offlineQueue.push({id: Date.now(), type, details});
+      renderQueue();
+      alert(`Added ${type} to offline queue. Disconnect internet to test sync.`);
+    }
+
+    // Render queue in the UI
+    function renderQueue() {
+      const list = document.getElementById('queueList');
+      list.innerHTML = '';
+      offlineQueue.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.type} - ${JSON.stringify(item.details)}`;
+        list.appendChild(li);
+      });
+    }
+
+    // UI controls
+    function showSyncUI() {
+      document.getElementById('syncModal').classList.remove('hidden');
+      document.getElementById('syncStatus').innerHTML = '';
+    }
+    function updateProgress(percent, message) {
+      document.getElementById('syncProgress').value = percent;
+      document.getElementById('syncPercent').innerText = `${percent}%`;
+      if (message) {
+        const li = document.createElement('li');
+        li.textContent = message;
+        document.getElementById('syncStatus').appendChild(li);
+      }
+    }
+    function hideSyncUI() {
+      document.getElementById('syncModal').classList.add('hidden');
+    }
+
+    // Simulated API send
+    async function sendToServer(item) {
+      return new Promise(resolve => setTimeout(resolve, 700)); // simulate delay
+    }
+
+    // Sync process
+    async function startSyncProcess() {
+      if (offlineQueue.length === 0) return;
+
+      showSyncUI();
+      let total = offlineQueue.length;
+      let completed = 0;
+
+      for (let item of offlineQueue) {
+        await sendToServer(item); // send to backend API here
+        completed++;
+        let percent = Math.floor((completed / total) * 100);
+        updateProgress(percent, `Synced ${item.type} (ID: ${item.id})`);
+      }
+
+      offlineQueue = []; // clear after sync
+      renderQueue();
+      setTimeout(hideSyncUI, 1000);
+    }
+
+    // Detect when internet comes back
+    window.addEventListener('online', () => {
+      startSyncProcess();
+    });
+
+    // Initial render
+    renderQueue();
+  </script>
+</body>
+</html>

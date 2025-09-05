@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - SkyLink</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #00695c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .dashboard-container {
+      padding: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .stat-card h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #00695c;
+    }
+
+    .stat-card p {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 10px 0 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      font-size: 14px;
+      transition: background 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+
+    .feature-card:hover {
+      background: #e0f2f1;
+      transform: scale(1.02);
+    }
+
+    .feature-card h3 {
+      margin-top: 0;
+      color: #00695c;
+    }
+
+    .data-section {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #e0f2f1;
+      color: #00695c;
+    }
+
+    .chart-container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧑‍💼 Admin Dashboard - SkyLink</h1>
+</header>
+
+<div class="dashboard-container">
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h2>📊 Total Properties</h2>
+      <p>120</p>
+    </div>
+    <div class="stat-card">
+      <h2>🏨 Renters</h2>
+      <p>342</p>
+    </div>
+    <div class="stat-card">
+      <h2>🤝 Landlords</h2>
+      <p>78</p>
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card" onclick="alert('Open user verification page')">
+      <h3>📥 User Verification</h3>
+      Verify new landlords and renters before full access.
+    </div>
+    <div class="feature-card" onclick="alert('Open report generation tool')">
+      <h3>🧾 Reports</h3>
+      Export reports in PDF/Excel format.
+    </div>
+    <div class="feature-card" onclick="alert('Open permission settings')">
+      <h3>🔒 Permissions</h3>
+      Manage roles and access levels.
+    </div>
+    <div class="feature-card" onclick="alert('View flagged violations')">
+      <h3>🚨 Violations</h3>
+      Monitor and flag system abuse or complaints.
+    </div>
+    <div class="feature-card" onclick="alert('Post a new announcement')">
+      <h3>📬 Announcements</h3>
+      Post updates to all users.
+    </div>
+  </div>
+
+  <div class="data-section">
+    <h2>📋 Recent User Registrations</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John Mwangi</td>
+          <td>john@example.com</td>
+          <td>Landlord</td>
+          <td>Pending</td>
+        </tr>
+        <tr>
+          <td>Grace Wanjiru</td>
+          <td>grace@example.com</td>
+          <td>Renter</td>
+          <td>Verified</td>
+        </tr>
+        <tr>
+          <td>Samuel Kibet</td>
+          <td>samuel@example.com</td>
+          <td>Landlord</td>
+          <td>Pending</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart-container">
+    <h2>📈 Monthly Registrations Overview</h2>
+    <canvas id="userChart"></canvas>
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('userChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      datasets: [{
+        label: 'User Registrations',
+        data: [30, 45, 60, 40, 70, 90],
+        backgroundColor: '#00695c'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          mode: 'index',
+          intersect: false
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

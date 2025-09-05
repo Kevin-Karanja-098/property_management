@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyLink - Welcome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      background: #00695c;
+      color: white;
+      text-align: center;
+      padding: 50px 20px 30px;
+     
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .slider {
+      margin: 50px 20px 0;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      background: white;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      text-align: center;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .slide h2 {
+      font-size: 18px;
+      color: #00695c;
+      margin-top: 10px;
+    }
+
+    .slide p {
+      font-size: 14px;
+      color: #555;
+      padding: 0 15px 15px;
+    }
+
+    .nav-buttons {
+      position: absolute;
+      top: 45%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 15px;
+    }
+
+    .nav-buttons span {
+      background: rgba(0,0,0,0.4);
+      color: white;
+      padding: 6px 10px;
+      font-size: 18px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 35px 20px;
+    }
+
+    .feature-card {
+      padding: 16px;
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .feature-orange {
+      background: #ff9800;
+    }
+
+    .feature-green {
+      background: #43a047;
+    }
+
+    .bottom-buttons {
+      padding: 30px 20px;
+      background: #f3fefc;
+    }
+
+    .button-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 25px 20px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .button-card a {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      margin-bottom: 15px;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-signup {
+      background: #00695c;
+      color: white;
+    }
+
+    .btn-signup:hover {
+      background: #004d43;
+    }
+
+    .btn-login {
+      border: 2px solid #00695c;
+      background: white;
+      color: #00695c;
+    }
+
+    .btn-login:hover {
+      background: #e0f2f1;
+    }
+
+    @media (min-width: 600px) {
+      .button-card a {
+        font-size: 17px;
+      }
+
+      .slide img {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SkyLink</h1>
+    <p>Smart. Simple. Reliable Property Management.</p>
+  </header>
+
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide">
+        <img src="https://www.shutterstock.com/shutterstock/photos/788308804/display_1500/stock-photo-new-modern-architectural-building-house-788308804.jpg" />
+        <h2>Manage Listings</h2>
+        <p>Post and manage properties anytime, from anywhere.</p>
+      </div>
+      <div class="slide">
+        <img src="https://plus.unsplash.com/premium_photo-1661313639796-8c38ae96756f?q=80&w=1740&auto=format&fit=crop" />
+        <h2>Track Rent Payments</h2>
+        <p>Stay updated with payment tracking and reminders.</p>
+      </div>
+      <div class="slide">
+        <img src="https://cdn.dribbble.com/userupload/5770968/file/original-3eac890d9f69e5f6b6aaea7a1a30f2c1.png?resize=1600x1200&vertical=center" />
+        <h2>Smart Dashboards</h2>
+        <p>Insights on tenants, rent, and property performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature-card feature-orange">
+      <strong>Automated Billing</strong><br/>
+      Instant rent reminders & invoices to tenants.
+    </div>
+    <div class="feature-card feature-green">
+      <strong>24/7 Access</strong><br/>
+      Manage your properties anytime on the go.
+    </div>
+  </div>
+
+  <div class="bottom-buttons">
+    <div class="button-card">
+      <a href="signup.html" class="btn-signup">Create an Account</a>
+      <a href="login.html" class="btn-login">Already Have Account</a>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.getElementById("slides");
+    const totalSlides = slides.children.length;
+
+    function showSlide(index) {
+      if (index >= totalSlides) currentSlide = 0;
+      else if (index < 0) currentSlide = totalSlides - 1;
+      else currentSlide = index;
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    setInterval(nextSlide, 5000);
+  </script>
+
+</body>
+</html>
